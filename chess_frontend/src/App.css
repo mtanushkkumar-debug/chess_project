@@ -1,0 +1,64 @@
+.chess-board {
+  display: flex;
+  flex-direction: column;
+  width: 550px;
+  height: 550px;
+}
+
+.chess-row {
+  display: flex;
+  flex: 1;   
+}
+
+.chess-box {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+}
+.light {
+  background-color: #f0d9b5;
+}
+.dark {
+  background-color: #b58863;
+}
+.chess-piece {
+  font-size: 38px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.white-piece {
+  color: white;
+  text-shadow: 1px 1px 2px #333;
+}
+
+.black-piece {
+  color: #171717;
+}
+
+.chess-box.selected {
+  background-color: #f6d365;
+}
+
+.chess-box {
+  position: relative;
+  cursor: pointer;
+}
+
+  .chess-box.possible::after {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  background: rgba(30, 30, 30, 0.3);
+  border-radius: 50%;
+}
+
+.chess-box.capture::after {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  border: 5px solid rgba(30, 30, 30, 0.3);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
