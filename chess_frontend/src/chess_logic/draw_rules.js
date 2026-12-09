@@ -1,26 +1,20 @@
 
-function get_position_key(board, current_player, castling_rights, en_passant_target) {
+function get_position_key(board, current_player, castling_rights) {
   const board_key = board.map((row) => row.join(",")).join("/");
 
-  const castling_key =
-    ["WK", "WQ", "BK", "BQ"]
-      .filter((right) => castling_rights[right])
-      .join("") || "-";
-
-  const en_passant_key = en_passant_target
-    ? `${en_passant_target.row},${en_passant_target.col}`
-    : "-";
+  const castling_key = ["WK", "WQ", "BK", "BQ"]
+    .filter((right) => castling_rights[right])
+    .join("") || "-";
 
   return (
     board_key +
-    "|" + current_player +
-    "|" + castling_key +
-    "|" + en_passant_key
+    "|" +
+    current_player +
+    "|" +
+    castling_key
   );
 }
 
-
-// Check threefold repetition
 function is_threefold_repetition(position_history, current_position) {
   let count = 0;
 
@@ -33,14 +27,10 @@ function is_threefold_repetition(position_history, current_position) {
   return count >= 3;
 }
 
-
-// Check the 50-move rule
 function is_fifty_move_draw(halfmove_clock) {
   return halfmove_clock >= 100;
 }
 
-
-// Check insufficient material
 function is_insufficient_material(board) {
   const pieces = [];
 
@@ -57,12 +47,10 @@ function is_insufficient_material(board) {
     }
   }
 
-  // King versus King
   if (pieces.length === 0) {
     return true;
   }
 
-  // King + Bishop or Knight versus King
   if (
     pieces.length === 1 &&
     ["B", "N"].includes(pieces[0].type)
@@ -70,7 +58,6 @@ function is_insufficient_material(board) {
     return true;
   }
 
-  // Only bishops, all bishops on same-colored squares
   if (
     pieces.every((piece) => piece.type === "B") &&
     new Set(pieces.map((piece) => piece.square_color)).size === 1
@@ -80,7 +67,6 @@ function is_insufficient_material(board) {
 
   return false;
 }
-
 
 export {
   get_position_key,

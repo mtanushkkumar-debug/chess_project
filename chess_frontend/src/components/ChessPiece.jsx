@@ -5,7 +5,7 @@ const pieceSymbols = {
   WB: "♗",
   WN: "♘",
   WP: "♙",
-
+////////black
   BK: "♚",
   BQ: "♛",
   BR: "♜",
